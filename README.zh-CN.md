@@ -5,7 +5,7 @@
 用[马匹伙伴](#马匹伙伴--horse-companion)吹哨叫回远处的马，用[装备增强](#装备增强--equipment-plus)按剩余耐久排序、查看耐久条。两款模组可单独安装，也可一起使用。
 
 <p align="center">
-  <img src="https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/whistle.gif" alt="在开阔地吹哨召马" width="410">
+  <img src="https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.2/whistle.gif" alt="在开阔地吹哨召马" width="410">
   <img src="https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/pouch.gif" alt="在背包内切换排序" width="410">
 </p>
 
@@ -15,21 +15,21 @@ Beta 目标环境为 **Windows x64**、游戏 **1.4.3**、Recomp **0.5.2** 或 *
 
 从驿站领出登记马，按游戏原有的吹哨键。近马照常跑来，马太远或卡住时会尝试从安全位置召回。也可以在地图上选中马匹，选择「传送」，直接抵达马背。
 
-三个版本任选一个。[完整版（推荐）](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/Horse-Companion-0.2.0-beta.1-Full.zip) · [仅召马](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/Horse-Companion-0.2.0-beta.1-Whistle-Only.zip) · [仅传送](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/Horse-Companion-0.2.0-beta.1-Travel-Only.zip)
+[下载马匹伙伴 0.2.0-beta.2](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.2/Horse-Companion-0.2.0-beta.2.zip) · [发布说明](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/tag/horse-v0.2.0-beta.2)
 
-[马匹伙伴发布说明](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/tag/horse-v0.2.0-beta.1)
+两项功能合为一个安装包。本版修复了召马失败后再次吹哨可能只闪一下图标的问题。若提示无法在这里召唤，请换到开阔地再吹哨。马匹操作演示沿用 beta.1 的实录。
 
 <details>
 <summary>二次吹哨主动召回</summary>
 
-![二次吹哨主动召回](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/rescue.gif)
+![二次吹哨主动召回](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.2/rescue.gif)
 
 </details>
 
 <details>
 <summary>从地图传送到马背</summary>
 
-![从地图传送到马背](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/travel.gif)
+![从地图传送到马背](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.2/travel.gif)
 
 </details>
 
@@ -58,7 +58,7 @@ Beta 目标环境为 **Windows x64**、游戏 **1.4.3**、Recomp **0.5.2** 或 *
 ## 安装
 
 1. 备份存档并退出游戏。使用保留 build-kit 的标准 Recomp 安装。重建会替换主程序，已有的定制版请放在独立安装中。
-2. 每个模组只下载一个玩家 ZIP。升级或换版本前，将旧模组目录整个移出 `mods`。安装马匹伙伴前，也要移出旧的独立召马或传送模组。
+2. 每个模组只下载一个玩家 ZIP。升级前，将旧模组目录整个移出 `mods`。从任一旧版马匹伙伴升级都要这样操作，也要移出旧的独立召马或传送模组。
 3. 把 `Horse Companion` 或 `Equipment Plus` 文件夹直接解压到 `mods`。检查对应的 `mods/Horse Companion/exefs/subsdk9` 或 `mods/Equipment Plus/exefs/subsdk9`。一起安装时，两者各用自己的文件夹。
 4. 启动 Recomp，等待自动重建，在模组菜单确认已连同代码启用。停用后重启，或在退出 Recomp 后把模组文件夹移出 `mods`。
 

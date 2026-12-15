@@ -412,6 +412,46 @@ def exercise(game_root, path, *, standalone=None):
     def distant():
         signal(text=DISTANT, key=DISTANT_KEY)
 
+    # Reuse the same player and slot. A failed landing emits no ready signal.
+    # Preserve the game's terminal status across subsequent whistles, including
+    # after the successful branch. Never clear the performer's state ourselves.
+    status = performer + 0x24
+    horse_position = (0., 100., 460.)
+    for previous in (0, 4, 4):
+        assert read(status, 4) == previous
+        distant()
+        advance(1, rescue_events=1)
+        assert read(status, 4) == previous
+        for transition in (1, 3, 4):
+            put(status, transition, 4)
+            advance(2)
+    signal()
+    advance(3, expected=1)
+    assert read(status, 4) == 4
+    horse_position = stalled_position
+    rescue()
+    advance(stall, rescue_events=1)
+    rescue()
+    advance(96)
+    rescue()
+    advance(1, rescue_events=1)
+    horse_position = (0., 100., 460.)
+    for blocked in (1, 2, 3, 5, 0xFFFFFFFF):
+        put(status, blocked, 4)
+        distant()
+        advance(1)
+        assert read(status, 4) == blocked
+        put(status, 4, 4)
+        advance(stall)
+    for addr, value, size in ((event + 0x58, module, 8), (event + 0xA8, 0x4000, 4)):
+        put(addr, value, size)
+        distant()
+        advance(1)
+        put(addr, 0, size)
+        advance(stall)
+    put(status, 0, 4)
+    print("Passed consecutive recalls, finished event, busy player and active event checks.")
+
     signal(text=DISTANT + b"Extra", key=DISTANT_KEY, valid=False)
     for horse_position in ((51.,100.,0.), (0.,100.,97.)):
         distant()

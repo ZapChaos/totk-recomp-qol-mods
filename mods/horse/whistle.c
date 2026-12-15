@@ -7,6 +7,10 @@
 #define U32(p) (*(const uint32_t *)(p))
 #define U8(p) (*(const uint8_t *)(p))
 enum { IDLE, PENDING, WATCHING, BUSY };
+// 1.4.3 writes 3 -> 4 when releasing the event starter (main+0x75e42c).
+// The finished state can persist until another request, including after a
+// blocked landing. Only read this field. The game owns the transition to 1.
+enum { PERFORMER_IDLE = 0, PERFORMER_FINISHED = 4 };
 // A normally responding horse can spend over 150 updates turning before
 // reducing the distance. Give it time to start, even on the snowy approach.
 enum { SECOND_MIN = 8, SECOND_MAX = 180, STALL = 210, WATCH_LIMIT = 900 };
@@ -149,8 +153,11 @@ static uint64_t marker(uint64_t node, uint64_t key) {
 // rechecks the rider, harness, navigation, physics and camera at execution.
 static int watch_tick(uint64_t manager) {
     uint64_t event = U64(0x7003ada558ull);
-    if (!event || U64(event + 0x58) || (U32(event + 0xa8) & 0x4809u) || ++recall.ticks > WATCH_LIMIT)
+    if (!event || U64(event + 0x58) || (U32(event + 0xa8) & 0x4809u)) {
+        trace("[horse] event unavailable");
         return IDLE;
+    }
+    if (++recall.ticks > WATCH_LIMIT) return IDLE;
     if (!recall.force && !(recall.distant && recall.ticks == 1) && recall.ticks % 5) return WATCHING;
     Position player = *(const Position *)(recall.player + 0x2b4), horse;
     if (!horse_position(&horse) || !(distance(player, horse) > 4.f)) {
@@ -173,7 +180,16 @@ static int watch_tick(uint64_t manager) {
     }
     uint64_t components = U64(recall.player + 0x228);
     uint64_t performer = components ? U64(components + 0x88) : 0;
-    if (!performer || U64(performer + 0x10) != recall.player || U32(performer + 0x24)) return IDLE;
+    if (!performer || U64(performer + 0x10) != recall.player) {
+        trace("[horse] player performer unavailable");
+        return IDLE;
+    }
+    uint32_t status = U32(performer + 0x24);
+    if (status != PERFORMER_IDLE && status != PERFORMER_FINISHED) {
+        trace("[horse] player performer busy");
+        return IDLE;
+    }
+    if (status == PERFORMER_FINISHED) trace("[horse] retry after event");
     const char *name = "TotkCustomizations_HorseWhistle";
     int (*request)(uint64_t, const char **) = (void *)0x7002b231ccull;
     trace((request(performer, &name) & 1) ? "[horse] rescue requested" : "[horse] rescue declined");
@@ -195,6 +211,7 @@ static void tick(QolContext *ctx) {
             return;
         }
         if (++recall.ticks > 120) {
+            trace("[horse] approach timed out");
             atomic_store(&state, IDLE);
             return;
         }
@@ -204,9 +221,12 @@ static void tick(QolContext *ctx) {
             recall.field_ticks = 0;
         } else if (++recall.field_ticks >= 3 && U32(manager + 0x108) == (uint32_t)recall.slot) {
             int (*whistle)(uint64_t, uint64_t, float) = (void *)0x7001fc04c0ull;
-            if (whistle(manager, recall.player, 500.0f)) next = IDLE;
+            if (whistle(manager, recall.player, 500.0f)) {
+                trace("[horse] approach accepted");
+                next = IDLE;
+            }
         }
-    }
+    } else trace("[horse] scene or horse changed");
     atomic_store(&state, next);
 }
 

@@ -1,4 +1,4 @@
-"""Check the four public ZIPs and execute each packaged NSO with simulated guest services."""
+"""Check both public ZIPs and exercise both features of the same packaged NSO."""
 
 import argparse
 from hashlib import sha256
@@ -9,6 +9,7 @@ from zlib import crc32
 
 import zstandard
 
+from mods import horse_assets
 from mods.horse import sizes, standalone, test_resources, test_whistle
 from mods.horse.travel import test_travel
 
@@ -18,11 +19,12 @@ def verify(game, release, scratch):
     if scratch.is_relative_to(game) or scratch.is_relative_to(release):
         raise ValueError("Choose scratch outside the installation and release")
     scratch.mkdir(parents=True, exist_ok=True)
-    editions = {"Full": {"whistle", "travel"}, "Whistle-Only": {"whistle"}, "Travel-Only": {"travel"}}
-    files = {name: release / f"{standalone.PREFIX}-{name}.zip" for name in ["Source", *editions]}
+    player = release / f"{standalone.PREFIX}.zip"
+    source = release / f"{standalone.PREFIX}-Source.zip"
+    assert {path.name for path in release.glob("*.zip")} == {player.name, source.name}
     sums = (release / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
-    assert sorted(sums) == sorted(sha256(p.read_bytes()).hexdigest() + "  " + p.name for p in files.values())
-    with ZipFile(files["Source"]) as archive:
+    assert sorted(sums) == sorted(sha256(p.read_bytes()).hexdigest() + "  " + p.name for p in (player, source))
+    with ZipFile(source) as archive:
         expected = standalone.sources()
         assert sorted(archive.namelist()) == sorted(f"{standalone.SOURCE}/{name}" for name in expected)
         for name, data in expected.items():
@@ -30,31 +32,28 @@ def verify(game, release, scratch):
 
     root = "Horse Companion/"
     table = root + "romfs/" + sizes.RESTBL.as_posix()
-    keys = {}
-    for edition, selected in editions.items():
-        print(edition, flush=True)
-        with ZipFile(files[edition]) as archive:
-            assert sorted(archive.namelist()) == [root + "LICENSE", root + "README.md", root + "exefs/subsdk9", table]
-            assert edition in archive.read(root + "README.md").decode().splitlines()[0]
-            assert archive.read(root + "LICENSE") == expected["LICENSE"]
-            plugin = archive.read(root + "exefs/subsdk9")
-            assert plugin.startswith(b"NSO0")
-            hashes, names = sizes.unpack_table(zstandard.ZstdDecompressor().decompress(archive.read(table)))
-        keys[edition] = set(hashes)
-        assert not names and len(hashes) == 41 * ("whistle" in selected) + 4 * ("travel" in selected)
-        for path in test_resources.PRIVATE:
-            active = ("whistle" if "Whistle" in path else "travel") in selected
-            assert (path.encode() + b"\0" in plugin) == active, path
-            assert (crc32(path.removesuffix(".zs").encode()) in hashes) == active, path
-        with TemporaryDirectory(dir=scratch) as tmp:
-            path = Path(tmp) / "subsdk9"
-            path.write_bytes(plugin)
-            if "whistle" in selected:
-                test_whistle.exercise(game, path, standalone=selected)
-            if "travel" in selected:
-                test_travel.exercise(game, path, standalone=selected)
-    assert keys["Full"] == keys["Whistle-Only"] | keys["Travel-Only"]
-    print("All archives, checksums, resource keys and guest variants passed.")
+    with ZipFile(player) as archive:
+        assert sorted(archive.namelist()) == [root + "LICENSE", root + "README.md", root + "exefs/subsdk9", table]
+        readme = archive.read(root + "README.md")
+        assert readme == expected["README.md"].split(b"## Build")[0]
+        assert source.name.encode() in readme
+        assert archive.read(root + "LICENSE") == expected["LICENSE"]
+        plugin = archive.read(root + "exefs/subsdk9")
+        assert plugin.startswith(b"NSO0")
+        hashes, names = sizes.unpack_table(zstandard.ZstdDecompressor().decompress(archive.read(table)))
+    selected = {"whistle", "travel"}
+    assert not names and len(hashes) == 45
+    arrival, rom, files = horse_assets.raw_payload(game, selected)
+    assert (hashes, names) == sizes.budgets(arrival.whistle, rom, files)
+    for path in test_resources.PRIVATE:
+        assert path.encode() + b"\0" in plugin, path
+        assert crc32(path.removesuffix(".zs").encode()) in hashes, path
+    with TemporaryDirectory(dir=scratch) as tmp:
+        path = Path(tmp) / "subsdk9"
+        path.write_bytes(plugin)
+        test_whistle.exercise(game, path, standalone=selected)
+        test_travel.exercise(game, path, standalone=selected)
+    print("Both archives, checksums, resource budgets and guest features passed.")
 
 
 if __name__ == "__main__":

@@ -11,14 +11,11 @@ from mods import build
 from mods.horse import delta, sizes
 
 ROOT = Path(__file__).resolve().parents[2]
-PREFIX = "Horse-Companion-0.2.0-beta.1"
+VERSION = "0.2.0-beta.2"
+PREFIX = f"Horse-Companion-{VERSION}"
 SOURCE = "Horse-Companion-Source"
 MOD = "Horse Companion"
-VARIANTS = {
-    "Full": {"whistle", "travel"},
-    "Whistle-Only": {"whistle"},
-    "Travel-Only": {"travel"},
-}
+FEATURES = frozenset({"whistle", "travel"})
 MODULES = """
 mods/build.py mods/qol.h mods/requirements-win.txt mods/horse_assets.py
 mods/runtime/guest.c mods/runtime/inline.S mods/runtime/plugin.ld
@@ -81,16 +78,13 @@ def release(game, output):
         with ZipFile(archive) as z:
             z.extractall(folder)
         # Build only from the exported tree. No private maintenance scripts or cached mods.
-        for variant in VARIANTS:
-            mod = folder / variant
-            print(variant, flush=True)
-            subprocess.run([sys.executable, "-B", "-E", "-m", "mods.horse.standalone", "--game-root", game,
-                            "--output", mod, "--compile-only", variant], cwd=folder / SOURCE, check=True)
-            label = f"**{MOD} · {variant}**\n\n".encode("utf-8")
-            player = {"LICENSE": src["LICENSE"], "README.md": label + src["README.md"].split(b"## Build")[0]}
-            for name in ("exefs/subsdk9", "romfs/" + sizes.RESTBL.as_posix()):
-                player[name] = (mod / name).read_bytes()
-            checks.append(package(stage / f"{PREFIX}-{variant}.zip", MOD, player))
+        mod = folder / MOD
+        subprocess.run([sys.executable, "-B", "-E", "-m", "mods.horse.standalone", "--game-root", game,
+                        "--output", mod, "--compile-only"], cwd=folder / SOURCE, check=True)
+        player = {"LICENSE": src["LICENSE"], "README.md": src["README.md"].split(b"## Build")[0]}
+        for name in ("exefs/subsdk9", "romfs/" + sizes.RESTBL.as_posix()):
+            player[name] = (mod / name).read_bytes()
+        checks.append(package(stage / f"{PREFIX}.zip", MOD, player))
         (stage / "SHA256SUMS.txt").write_text("\n".join(checks) + "\n", encoding="utf-8", newline="\n")
         stage.rename(output)
 
@@ -99,11 +93,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--compile-only", choices=VARIANTS, help=argparse.SUPPRESS)
+    parser.add_argument("--compile-only", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.compile_only:
         if args.output.resolve().is_relative_to(args.game_root.resolve()):
             parser.error("Build outside the game directory")
-        compile_mod(args.game_root.resolve(strict=True), args.output.resolve(), VARIANTS[args.compile_only])
+        compile_mod(args.game_root.resolve(strict=True), args.output.resolve(), FEATURES)
     else:
         release(args.game_root, args.output)

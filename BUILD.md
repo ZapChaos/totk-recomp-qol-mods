@@ -1,14 +1,14 @@
 # Build and test · 构建与验证
 
-Players can use the three downloads on each release page. Choose one edition per mod.
+Horse Companion has one player ZIP with whistle recall and map travel. For Equipment Plus, choose one of the three editions.
 These commands are for developers using Windows x64, Python 3.12 x64, game 1.4.3 and
 the original Recomp build kit, either `0.5.2+a08476d1` or `0.5.3+63570a36`.
 
-玩家每款模组只选一个版本。以下步骤面向开发者，使用独立的标准安装。安装中应有未修改的
+玩家直接使用马匹伙伴的单个安装包，装备增强三选一。以下步骤面向开发者，使用独立的标准安装。安装中应有未修改的
 `romfs`、`exefs`、`totk-install.json` 和 `build-kit`。在源码根目录用 PowerShell 7 运行，
 把示例替换为自己的路径。输出目录必须是游戏安装以外的新目录。
 
-## Build six player archives
+## Build four player archives
 
 Use your own standard installation. The scripts read local inputs and write to new folders outside the game.
 The two commands below build each mod from its exported source, including a corresponding Source ZIP and SHA-256 list.
@@ -41,7 +41,7 @@ if ($LASTEXITCODE -eq 0) { & .\.work\test_sort.exe }
 ```
 
 Run actual play tests on a separate installation and a copy of your profile.
-See [Horse Companion](mods/horse/README.md) for per-edition resource tests,
+See [Horse Companion](mods/horse/README.md) for the combined resource test,
 and [Equipment Plus](mods/equipment/README.md) for the sorting rules.
 
 模拟测试无法替代游戏内回放。请用独立安装和存档副本验证首次重建、启停、升级、卸载、召马、
