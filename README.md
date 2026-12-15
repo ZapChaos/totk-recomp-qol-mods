@@ -2,7 +2,12 @@
 
 [简体中文](README.zh-CN.md)
 
-Call your horse back into reach, travel straight to its saddle, and see how much life your gear has left. Horse Companion and Equipment Plus are two independent community mods for TotK PC Recomp. Use either one or both together.
+[Horse Companion](#horse-companion) lets you whistle for a distant horse. [Equipment Plus](#equipment-plus) sorts gear by remaining durability and shows a bar on each card. Install either mod or use both together.
+
+<p align="center">
+  <img src="https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/whistle.gif" alt="Whistle recall on open ground" width="410">
+  <img src="https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/pouch.gif" alt="Changing the sort mode in the pouch" width="410">
+</p>
 
 Beta targets **Windows x64**, game **1.4.3**, and Recomp **0.5.2** or **0.5.3**.
 
@@ -14,25 +19,41 @@ Choose one edition. [Full (recommended)](https://github.com/ZapChaos/totk-recomp
 
 [Horse Companion release notes](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/tag/horse-v0.2.0-beta.1)
 
-[Whistle recall on open ground](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/whistle.gif)
+<details>
+<summary>Requesting recall with a second whistle</summary>
 
-[Requesting recall with a second whistle](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/rescue.gif)
+![Requesting recall with a second whistle](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/rescue.gif)
 
-[Map travel straight to the saddle](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/travel.gif)
+</details>
+
+<details>
+<summary>Map travel straight to the saddle</summary>
+
+![Map travel straight to the saddle](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/travel.gif)
+
+</details>
 
 ## Equipment Plus
 
-Sort your weapons, bows and shields across the pouch, quick menu, and full-pouch chest picker using the normal sort button. Find the gear with the fewest durability points left, or check a bar on each equipment card for its remaining percentage.
+Use the normal sort button to put the gear with the fewest durability points first. Each bar shows the percentage left and turns amber at 20% or less. Weapons, bows and shields each remember their own sort mode. Your choices carry over between the pouch, the quick menu and the item picker you see when opening a chest with a full pouch.
 
 Choose one edition. [Full (recommended)](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/Equipment-Plus-0.1.0-beta.4-Full.zip) · [Sorting-Only](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/Equipment-Plus-0.1.0-beta.4-Sorting-Only.zip) · [Bars-Only](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/Equipment-Plus-0.1.0-beta.4-Bars-Only.zip)
 
 [Equipment Plus release notes](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/tag/equipment-v0.1.0-beta.4)
 
-[Changing the sort mode in the pouch](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/pouch.gif)
+<details>
+<summary>Using the same sort mode in the quick menu</summary>
 
-[Using the same sort mode in the quick menu](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/quick.gif)
+![Using the same sort mode in the quick menu](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/quick.gif)
 
-[Remaining durability bars on equipment cards](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/bars.png)
+</details>
+
+<details>
+<summary>Remaining durability bars on equipment cards</summary>
+
+![Remaining durability bars on equipment cards](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/bars.png)
+
+</details>
 
 ## Install
 

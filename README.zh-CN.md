@@ -2,7 +2,12 @@
 
 [English](README.md)
 
-吹哨叫回马匹，从地图直达马背，或一眼看清装备还剩多少耐久。马匹伙伴和装备增强是两款独立的 TotK PC Recomp 社区模组，可任选其一，也可一起使用。
+用[马匹伙伴](#马匹伙伴--horse-companion)吹哨叫回远处的马，用[装备增强](#装备增强--equipment-plus)按剩余耐久排序、查看耐久条。两款模组可单独安装，也可一起使用。
+
+<p align="center">
+  <img src="https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/whistle.gif" alt="在开阔地吹哨召马" width="410">
+  <img src="https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/pouch.gif" alt="在背包内切换排序" width="410">
+</p>
 
 Beta 目标环境为 **Windows x64**、游戏 **1.4.3**、Recomp **0.5.2** 或 **0.5.3**。
 
@@ -14,25 +19,41 @@ Beta 目标环境为 **Windows x64**、游戏 **1.4.3**、Recomp **0.5.2** 或 *
 
 [马匹伙伴发布说明](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/tag/horse-v0.2.0-beta.1)
 
-[在开阔地吹哨召马](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/whistle.gif)
+<details>
+<summary>二次吹哨主动召回</summary>
 
-[二次吹哨主动召回](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/rescue.gif)
+![二次吹哨主动召回](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/rescue.gif)
 
-[从地图传送到马背](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/travel.gif)
+</details>
+
+<details>
+<summary>从地图传送到马背</summary>
+
+![从地图传送到马背](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/horse-v0.2.0-beta.1/travel.gif)
+
+</details>
 
 ## 装备增强 · Equipment Plus
 
-用原有的排序键整理武器、弓和盾，排序偏好在背包、快捷栏和宝箱的满包取出界面之间共用。可把剩余耐久点数最低的装备排在最前，也可以从装备卡上的耐久条查看剩余比例。
+用原有的排序键切换到耐久排序，剩余点数最少的装备排在最前。耐久条显示剩余比例，降到 20% 或以下时变为琥珀色。武器、弓和盾分别记住排序方式。背包、快捷栏和满包时的宝箱取出界面共用同一套设置。
 
 三个版本任选一个。[完整版（推荐）](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/Equipment-Plus-0.1.0-beta.4-Full.zip) · [仅排序](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/Equipment-Plus-0.1.0-beta.4-Sorting-Only.zip) · [仅耐久条](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/Equipment-Plus-0.1.0-beta.4-Bars-Only.zip)
 
 [装备增强发布说明](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/tag/equipment-v0.1.0-beta.4)
 
-[在背包内切换排序](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/pouch.gif)
+<details>
+<summary>快捷栏沿用背包的排序模式</summary>
 
-[快捷栏沿用背包的排序模式](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/quick.gif)
+![快捷栏沿用背包的排序模式](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/quick.gif)
 
-[装备卡上的剩余耐久条](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/bars.png)
+</details>
+
+<details>
+<summary>装备卡上的剩余耐久条</summary>
+
+![装备卡上的剩余耐久条](https://github.com/ZapChaos/totk-recomp-qol-mods/releases/download/equipment-v0.1.0-beta.4/bars.png)
+
+</details>
 
 ## 安装
 
